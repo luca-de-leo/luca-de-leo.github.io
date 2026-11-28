@@ -25,13 +25,13 @@
 <main>
 <p class="lang"><a href="en/" hreflang="en">English version</a></p>
 <h1>Informativa sulla privacy</h1>
-<p class="updated">Ultimo aggiornamento: 9 novembre 2026</p>
+<p class="updated">Ultimo aggiornamento: 28 novembre 2026</p>
 <p>Questa informativa descrive come l'app <strong>Zero Giri</strong> (in precedenza "Prezzi Carburanti", di seguito "l'app") tratta i dati degli utenti. L'app è sviluppata da Luca De Leo, contattabile all'indirizzo <a href="mailto:luca.deleo@gmail.com">luca.deleo@gmail.com</a>.</p>
 <h2>In sintesi</h2>
 <ul>
 <li>L'app non richiede registrazione né account: il server di Zero Giri la riconosce solo con un codice anonimo generato a caso.</li>
 <li>La posizione serve a cercare i distributori vicini: viene inviata per la ricerca, non viene conservata né usata per altri scopi. Si può concedere anche solo quella approssimativa.</li>
-<li>Solo se si usa la segnalazione dei parcheggi, il punto del posto lasciato libero viene conservato sul server per un massimo di 30 giorni, collegato al solo codice anonimo; gli altri utenti lo vedono sulla mappa per pochi minuti, senza sapere chi l'ha segnalato.</li>
+<li>Solo se si usa la segnalazione dei parcheggi, il punto del posto lasciato libero e, se lo si indica, il tipo di posto (a pagamento, libero, residenti, disabili) vengono conservati sul server per un massimo di 30 giorni, collegati al solo codice anonimo; gli altri utenti li vedono sulla mappa per pochi minuti, senza sapere chi ha segnalato il posto. Se si ha il permesso residenti o il contrassegno disabili, questa informazione resta solo sul telefono.</li>
 <li>Non ci sono pubblicità, sistemi di analisi statistica, di segnalazione degli arresti anomali o di tracciamento.</li>
 </ul>
 <h2>Posizione</h2>
@@ -70,7 +70,8 @@
 <li>il codice anonimo del dispositivo, nell'archivio cifrato del telefono;</li>
 <li>una copia dei distributori e dei prezzi delle zone già cercate (open data del Ministero e ultimi prezzi in tempo reale), per funzionare anche quando i servizi non rispondono o manca la connessione;</li>
 <li>il tipo di strada e di zona dei distributori ricevuto da OpenStreetMap, per non richiederlo a ogni ricerca;</li>
-<li>la scelta di mostrare o no i posti liberi sulla mappa.</li>
+<li>le impostazioni dei parcheggi: raggio di ricerca, aggiornamento automatico e tipi di posto da mostrare. Le scelte «Ho il permesso residenti» e «Ho il contrassegno disabili» restano <strong>solo sul telefono</strong>: non vengono mai inviate al server, né direttamente né indirettamente, perché il filtro dei posti per tipo si applica sul telefono ai posti ricevuti;</li>
+<li>i tipi di posto indicati nelle ultime segnalazioni (al massimo 50), con il punto in cui sono stati indicati, per proporre lo stesso tipo quando si lascia di nuovo il posto nella stessa via. Non vengono mai inviati al server.</li>
 </ul>
 <p>Questi dati non contengono informazioni personali e l'app non li invia a nessuno. Se sul telefono è attivo il backup di Android, il sistema operativo può includere impostazioni e preferiti nel backup dell'account Google dell'utente, come per le altre app. I dati scaricati si possono cancellare in qualsiasi momento con "Svuota cache" nelle impostazioni; tutto viene cancellato disinstallando l'app.</p>
 <h2>Permessi richiesti</h2>
@@ -92,15 +93,15 @@
 <p>Con la segnalazione dei parcheggi chi lascia un posto auto lo indica agli altri utenti, che lo vedono sulla mappa per pochi minuti. È facoltativa: si usa solo toccando "Ho lasciato il posto" o rispondendo su un posto, e richiede la posizione <strong>precisa</strong>, che l'app chiede solo in quel momento, dopo una schermata che spiega perché serve. Nessuna segnalazione parte in automatico, e niente avviene in background.</p>
 <p><strong>Quali dati.</strong> Il server riceve e conserva:</p>
 <ul>
-<li>quando si tocca "Ho lasciato il posto": le coordinate del posto (la posizione del telefono in quel momento), la sua incertezza in metri, la data e l'ora, il codice anonimo del dispositivo;</li>
-<li>quando si risponde "Ci ho parcheggiato" o "Era occupato": la risposta, la data e l'ora, il codice anonimo del dispositivo. La posizione di chi risponde viene inviata solo per verificare che sia vicino al posto e <strong>non viene salvata</strong>;</li>
+<li>quando si tocca "Ho lasciato il posto": le coordinate del posto (la posizione del telefono in quel momento), la sua incertezza in metri, la data e l'ora, il codice anonimo del dispositivo e, se lo si indica subito dopo con "Che posto era?", il tipo di posto (a pagamento, libero, residenti, disabili; indicarlo è facoltativo);</li>
+<li>quando si risponde "Ci ho parcheggiato" o "Era occupato": la risposta, la data e l'ora, il codice anonimo del dispositivo e, se si indica che il tipo era diverso, il tipo corretto, che sostituisce quello segnalato. La posizione di chi risponde viene inviata solo per verificare che sia vicino al posto e <strong>non viene salvata</strong>;</li>
 <li>per ogni codice anonimo, tre contatori: posti segnalati, posti confermati da altri con "Ci ho parcheggiato", posti segnalati come occupati.</li>
 </ul>
-<p>Mentre la mappa dei posti liberi è aperta, l'app invia al server il centro della zona visualizzata (o, finché la mappa non è pronta, la posizione del telefono) per ricevere i posti vicini; queste richieste non vengono salvate. La distanza dal posto si calcola sul telefono.</p>
+<p>Mentre la mappa o la lista dei posti liberi è aperta, l'app invia al server il centro della zona visualizzata (o la posizione del telefono) per ricevere i posti vicini, sempre di tutti i tipi; queste richieste non vengono salvate. La distanza dal posto e il filtro per tipo si calcolano sul telefono. Quando si segnala un posto, l'app può chiedere al server il tipo indicato più spesso vicino a quel punto, per proporlo: invia solo il punto del posto, e la richiesta non viene salvata.</p>
 <p>Non vengono raccolti targa, modello dell'auto, nome o altri dati personali, né lo storico degli spostamenti: il server riceve un punto solo quando l'utente segnala o risponde.</p>
-<p><strong>Perché.</strong> Per mostrare agli altri utenti i posti liberi vicini; per stimare la probabilità che un posto sia ancora libero, in base a quanto tempo è passato e a quante segnalazioni dello stesso codice anonimo si sono rivelate giuste; per limitare abusi e segnalazioni ripetute; per mostrare a chi segnala quante persone ha aiutato, con una stima dei chilometri e della CO2 evitati.</p>
-<p><strong>Chi li vede.</strong> Gli altri utenti vedono sulla mappa solo la posizione del posto e da quanto tempo è stato segnalato, non chi l'ha segnalato. Chi ha segnalato un posto lo vede contrassegnato come proprio.</p>
-<p><strong>Per quanto tempo.</strong> Un posto resta visibile sulla mappa per pochi minuti (5 con le impostazioni attuali), o finché qualcuno risponde. Le segnalazioni e le risposte vengono cancellate dopo <strong>30 giorni</strong>; restano solo conteggi anonimi per zona (celle di circa 1,2 × 0,6 km) e per ora (giorno e ora), che non permettono di risalire al dispositivo né al punto esatto. I contatori restano collegati al codice anonimo. Disinstallando l'app il codice viene cancellato dal telefono: i dati rimasti sul server non sono più collegabili a nessuno, e le segnalazioni vengono comunque cancellate dopo 30 giorni. Per qualsiasi richiesta si può scrivere a <a href="mailto:luca.deleo@gmail.com">luca.deleo@gmail.com</a>.</p>
+<p><strong>Perché.</strong> Per mostrare agli altri utenti i posti liberi vicini; per stimare la probabilità che un posto sia ancora libero, in base a quanto tempo è passato e a quante segnalazioni dello stesso codice anonimo si sono rivelate giuste; per suggerire il tipo di posto a chi segnala nella stessa via; per limitare abusi e segnalazioni ripetute; per mostrare a chi segnala quante persone ha aiutato, con una stima dei chilometri e della CO2 evitati.</p>
+<p><strong>Chi li vede.</strong> Gli altri utenti vedono sulla mappa solo la posizione del posto, il suo tipo se indicato e da quanto tempo è stato segnalato, non chi l'ha segnalato. Chi ha segnalato un posto lo vede contrassegnato come proprio.</p>
+<p><strong>Per quanto tempo.</strong> Un posto resta visibile sulla mappa per pochi minuti (5 con le impostazioni attuali), o finché qualcuno risponde. Le segnalazioni e le risposte vengono cancellate dopo <strong>30 giorni</strong>; restano solo conteggi anonimi per zona (celle di circa 1,2 × 0,6 km) e per ora (giorno e ora), anche per tipo di posto, e, per suggerire il tipo, conteggi dei tipi indicati per celle di circa 38 × 19 m e per mese, senza ora né codice anonimo. Questi conteggi non permettono di risalire al dispositivo né al momento della segnalazione. I contatori restano collegati al codice anonimo. Disinstallando l'app il codice viene cancellato dal telefono: i dati rimasti sul server non sono più collegabili a nessuno, e le segnalazioni vengono comunque cancellate dopo 30 giorni. Per qualsiasi richiesta si può scrivere a <a href="mailto:luca.deleo@gmail.com">luca.deleo@gmail.com</a>.</p>
 <h2>Minori</h2>
 <p>L'app non è rivolta specificamente ai minori e non raccoglie consapevolmente dati che li riguardano.</p>
 <h2>Modifiche</h2>

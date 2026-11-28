@@ -25,13 +25,13 @@
 <main>
 <p class="lang"><a href="../" hreflang="it">Versione italiana</a></p>
 <h1>Privacy policy</h1>
-<p class="updated">Last updated: 9 November 2026</p>
+<p class="updated">Last updated: 28 November 2026</p>
 <p>This policy describes how the app <strong>Zero Giri</strong> (formerly "Prezzi Carburanti", "the app") handles users' data. The app is developed by Luca De Leo, who can be contacted at <a href="mailto:luca.deleo@gmail.com">luca.deleo@gmail.com</a>.</p>
 <h2>In short</h2>
 <ul>
 <li>The app requires no registration or account: the Zero Giri server recognises it only by a randomly generated anonymous code.</li>
 <li>Location is used to search for nearby fuel stations: it is sent for the search, and is neither stored nor used for any other purpose. You can also grant approximate location only.</li>
-<li>Only if you use parking spot reports, the point of the spot you left is kept on the server for at most 30 days, linked only to the anonymous code; other users see it on the map for a few minutes, without knowing who reported it.</li>
+<li>Only if you use parking spot reports, the point of the spot you left and, if you indicate it, the type of spot (paid, free, residents, disabled) are kept on the server for at most 30 days, linked only to the anonymous code; other users see them on the map for a few minutes, without knowing who reported the spot. Whether you have a residents' permit or a disabled badge stays on your phone only.</li>
 <li>There are no ads, analytics, crash reporting or tracking systems.</li>
 </ul>
 <h2>Location</h2>
@@ -70,7 +70,8 @@
 <li>the anonymous device code, in the phone's encrypted storage;</li>
 <li>a copy of the stations and prices of the areas already searched (Ministry open data and latest real-time prices), to keep working when the services do not respond or there is no connection;</li>
 <li>the type of road and area of the stations received from OpenStreetMap, to avoid requesting it on every search;</li>
-<li>whether to show free parking spots on the map.</li>
+<li>the parking settings: search radius, automatic refresh and types of spot to show. The choices "Ho il permesso residenti" (I have a residents' permit) and "Ho il contrassegno disabili" (I have a disabled badge) stay <strong>on the phone only</strong>: they are never sent to the server, directly or indirectly, because spots are filtered by type on the phone, on the spots received;</li>
+<li>the types of spot indicated in your latest reports (at most 50), with the point where they were indicated, to suggest the same type when you leave a spot in the same street again. They are never sent to the server.</li>
 </ul>
 <p>This data contains no personal information and the app does not send it to anyone. If Android backup is enabled on the phone, the operating system may include settings and favourites in the user's Google account backup, as for other apps. Downloaded data can be deleted at any time with "Svuota cache" (Clear cache) in the settings; everything is deleted by uninstalling the app.</p>
 <h2>Permissions required</h2>
@@ -92,15 +93,15 @@
 <p>With parking spot reports, whoever leaves a parking spot points it out to other users, who see it on the map for a few minutes. It is optional: it is used only by tapping "Ho lasciato il posto" (I've left the spot) or by answering about a spot, and it requires <strong>precise</strong> location, which the app asks for only at that moment, after a screen explaining why it is needed. No report is ever sent automatically, and nothing happens in the background.</p>
 <p><strong>What data.</strong> The server receives and keeps:</p>
 <ul>
-<li>when you tap "Ho lasciato il posto": the coordinates of the spot (the phone's location at that moment), its uncertainty in metres, the date and time, the anonymous device code;</li>
-<li>when you answer "Ci ho parcheggiato" (I parked there) or "Era occupato" (It was taken): the answer, the date and time, the anonymous device code. The location of whoever answers is sent only to check that they are near the spot and <strong>is not stored</strong>;</li>
+<li>when you tap "Ho lasciato il posto": the coordinates of the spot (the phone's location at that moment), its uncertainty in metres, the date and time, the anonymous device code and, if you indicate it right afterwards with "Che posto era?" (What spot was it?), the type of spot (paid, free, residents, disabled; indicating it is optional);</li>
+<li>when you answer "Ci ho parcheggiato" (I parked there) or "Era occupato" (It was taken): the answer, the date and time, the anonymous device code and, if you indicate that the type was different, the corrected type, which replaces the reported one. The location of whoever answers is sent only to check that they are near the spot and <strong>is not stored</strong>;</li>
 <li>for each anonymous code, three counters: spots reported, spots confirmed by others with "Ci ho parcheggiato", spots reported as taken.</li>
 </ul>
-<p>While the map of free spots is open, the app sends the server the centre of the displayed area (or, until the map is ready, the phone's location) to receive the nearby spots; these requests are not stored. The distance to the spot is calculated on the phone.</p>
+<p>While the map or the list of free spots is open, the app sends the server the centre of the displayed area (or the phone's location) to receive the nearby spots, always of all types; these requests are not stored. The distance to the spot and the filter by type are calculated on the phone. When you report a spot, the app may ask the server for the type most often indicated near that point, to suggest it: it sends only the point of the spot, and the request is not stored.</p>
 <p>No licence plate, car model, name or other personal data is collected, nor any history of movements: the server receives a point only when the user reports or answers.</p>
-<p><strong>Why.</strong> To show other users the nearby free spots; to estimate the probability that a spot is still free, based on how much time has passed and on how many reports from the same anonymous code turned out to be right; to limit abuse and repeated reports; to show whoever reports how many people they have helped, with an estimate of the kilometres and CO2 avoided.</p>
-<p><strong>Who sees it.</strong> Other users see on the map only the location of the spot and how long ago it was reported, not who reported it. Whoever reported a spot sees it marked as their own.</p>
-<p><strong>How long.</strong> A spot stays visible on the map for a few minutes (5 with the current settings), or until someone answers. Reports and answers are deleted after <strong>30 days</strong>; only anonymous counts by area (cells of about 1.2 × 0.6 km) and by hour (day and hour) remain, which do not allow tracing back to the device or to the exact point. The counters remain linked to the anonymous code. Uninstalling the app deletes the code from the phone: the data left on the server can no longer be linked to anyone, and reports are deleted after 30 days anyway. For any request, write to <a href="mailto:luca.deleo@gmail.com">luca.deleo@gmail.com</a>.</p>
+<p><strong>Why.</strong> To show other users the nearby free spots; to estimate the probability that a spot is still free, based on how much time has passed and on how many reports from the same anonymous code turned out to be right; to suggest the type of spot to whoever reports in the same street; to limit abuse and repeated reports; to show whoever reports how many people they have helped, with an estimate of the kilometres and CO2 avoided.</p>
+<p><strong>Who sees it.</strong> Other users see on the map only the location of the spot, its type if indicated and how long ago it was reported, not who reported it. Whoever reported a spot sees it marked as their own.</p>
+<p><strong>How long.</strong> A spot stays visible on the map for a few minutes (5 with the current settings), or until someone answers. Reports and answers are deleted after <strong>30 days</strong>; only anonymous counts by area (cells of about 1.2 × 0.6 km) and by hour (day and hour) remain, also by type of spot, and, to suggest the type, counts of the indicated types by cells of about 38 × 19 m and by month, without time or anonymous code. These counts do not allow tracing back to the device or to the moment of the report. The counters remain linked to the anonymous code. Uninstalling the app deletes the code from the phone: the data left on the server can no longer be linked to anyone, and reports are deleted after 30 days anyway. For any request, write to <a href="mailto:luca.deleo@gmail.com">luca.deleo@gmail.com</a>.</p>
 <h2>Children</h2>
 <p>The app is not specifically aimed at children and does not knowingly collect data about them.</p>
 <h2>Changes</h2>
