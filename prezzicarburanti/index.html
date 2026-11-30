@@ -25,13 +25,14 @@
 <main>
 <p class="lang"><a href="en/" hreflang="en">English version</a></p>
 <h1>Informativa sulla privacy</h1>
-<p class="updated">Ultimo aggiornamento: 28 novembre 2026</p>
+<p class="updated">Ultimo aggiornamento: 29 novembre 2026</p>
 <p>Questa informativa descrive come l'app <strong>Zero Giri</strong> (in precedenza "Prezzi Carburanti", di seguito "l'app") tratta i dati degli utenti. L'app è sviluppata da Luca De Leo, contattabile all'indirizzo <a href="mailto:luca.deleo@gmail.com">luca.deleo@gmail.com</a>.</p>
 <h2>In sintesi</h2>
 <ul>
 <li>L'app non richiede registrazione né account: il server di Zero Giri la riconosce solo con un codice anonimo generato a caso.</li>
 <li>La posizione serve a cercare i distributori vicini: viene inviata per la ricerca, non viene conservata né usata per altri scopi. Si può concedere anche solo quella approssimativa.</li>
 <li>Solo se si usa la segnalazione dei parcheggi, il punto del posto lasciato libero e, se lo si indica, il tipo di posto (a pagamento, libero, residenti, disabili) vengono conservati sul server per un massimo di 30 giorni, collegati al solo codice anonimo; gli altri utenti li vedono sulla mappa per pochi minuti, senza sapere chi ha segnalato il posto. Se si ha il permesso residenti o il contrassegno disabili, questa informazione resta solo sul telefono.</li>
+<li>La mappa è fornita da Google Maps: Google riceve i dati d'uso della mappa secondo la propria informativa.</li>
 <li>Non ci sono pubblicità, sistemi di analisi statistica, di segnalazione degli arresti anomali o di tracciamento.</li>
 </ul>
 <h2>Posizione</h2>
@@ -55,7 +56,7 @@
 <p>Oltre al server di Zero Giri, l'app comunica solo con questi servizi, e solo per le finalità indicate:</p>
 <ul>
 <li><strong>Ministero delle Imprese e del Made in Italy</strong>: coordinate del punto di ricerca e raggio (prezzi in tempo reale), identificativo del distributore (dettaglio).</li>
-<li><strong>OpenStreetMap Foundation</strong>: le porzioni di mappa (tile) dell'area visualizzata; come per qualsiasi sito web, il server riceve l'indirizzo IP del dispositivo.</li>
+<li><strong>Google (Google Maps)</strong>: la mappa dell'app è fornita da Google Maps (Maps SDK for Android, attraverso i Google Play services del telefono). Per mostrarla, Google riceve i dati d'uso della mappa, come la zona visualizzata, l'indirizzo IP e informazioni tecniche sul dispositivo e sull'app, e li tratta secondo la propria informativa sulla privacy (https://policies.google.com/privacy). L'app non attiva il livello «La mia posizione» di Google Maps e non usa altri servizi Google a pagamento (luoghi, indirizzi, percorsi): i nomi delle vie arrivano dal servizio di geocodifica del sistema operativo, la navigazione da un'app esterna.</li>
 <li><strong>Overpass API</strong> (overpass-api.de, servizio che interroga i dati di OpenStreetMap), solo se è attivo "Usa i dati di OpenStreetMap" nelle impostazioni avanzate: le coordinate dei distributori trovati, per conoscere il tipo di strada e di zona e stimare il tempo per raggiungerli. Non viene inviata la posizione dell'utente; il server riceve l'indirizzo IP del dispositivo.</li>
 <li><strong>Servizio di geocodifica del sistema operativo</strong>: coordinate o testo cercato, per ottenere nomi di luoghi e indirizzi.</li>
 <li><strong>App di navigazione</strong> (es. Google Maps o Waze), solo se si usa "Portami qui" o "Portami lì": riceve la posizione del distributore o del posto auto scelto.</li>
@@ -80,15 +81,15 @@
 <li><strong>Accesso a Internet e stato della rete</strong>: per scaricare distributori e prezzi, e per non tentare richieste quando manca la connessione.</li>
 </ul>
 <h2>Librerie e SDK presenti nell'app</h2>
-<p>L'app non contiene SDK di pubblicità, analisi statistica, segnalazione degli arresti anomali (crash reporting) né Firebase o Google Play Services. Usa solo librerie che funzionano sul dispositivo:</p>
+<p>L'app non contiene SDK di pubblicità, analisi statistica, segnalazione degli arresti anomali (crash reporting) né Firebase. Usa i Google Play services solo per la mappa; le altre librerie funzionano sul dispositivo:</p>
 <ul>
 <li><strong>.NET MAUI</strong> e librerie <strong>AndroidX / Material Components</strong> (Microsoft, Google): interfaccia dell'app e archivio cifrato;</li>
 <li><strong>CommunityToolkit.Maui</strong> e <strong>CommunityToolkit.Mvvm</strong> (.NET Foundation): componenti dell'interfaccia;</li>
-<li><strong>Mapsui</strong>, <strong>BruTile</strong>, <strong>NetTopologySuite</strong>, <strong>SkiaSharp</strong>: disegno della mappa e dei tile di OpenStreetMap;</li>
+<li><strong>Google Maps SDK for Android</strong> (Google Play services): la mappa, come descritto in "Dati inviati a terzi";</li>
 <li><strong>sqlite-net</strong> e <strong>SQLite</strong>: archivio locale dei dati scaricati;</li>
 <li><strong>Glide</strong>: caricamento delle immagini.</li>
 </ul>
-<p>Nessuna di queste librerie invia dati a terzi per conto proprio; le comunicazioni dell'app sono solo quelle elencate sopra.</p>
+<p>A parte Google Maps, descritto sopra, nessuna di queste librerie invia dati a terzi per conto proprio; le comunicazioni dell'app sono solo quelle elencate sopra.</p>
 <h2>Segnalazione parcheggi</h2>
 <p>Con la segnalazione dei parcheggi chi lascia un posto auto lo indica agli altri utenti, che lo vedono sulla mappa per pochi minuti. È facoltativa: si usa solo toccando "Ho lasciato il posto" o rispondendo su un posto, e richiede la posizione <strong>precisa</strong>, che l'app chiede solo in quel momento, dopo una schermata che spiega perché serve. Nessuna segnalazione parte in automatico, e niente avviene in background.</p>
 <p><strong>Quali dati.</strong> Il server riceve e conserva:</p>

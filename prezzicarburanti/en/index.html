@@ -25,13 +25,14 @@
 <main>
 <p class="lang"><a href="../" hreflang="it">Versione italiana</a></p>
 <h1>Privacy policy</h1>
-<p class="updated">Last updated: 28 November 2026</p>
+<p class="updated">Last updated: 29 November 2026</p>
 <p>This policy describes how the app <strong>Zero Giri</strong> (formerly "Prezzi Carburanti", "the app") handles users' data. The app is developed by Luca De Leo, who can be contacted at <a href="mailto:luca.deleo@gmail.com">luca.deleo@gmail.com</a>.</p>
 <h2>In short</h2>
 <ul>
 <li>The app requires no registration or account: the Zero Giri server recognises it only by a randomly generated anonymous code.</li>
 <li>Location is used to search for nearby fuel stations: it is sent for the search, and is neither stored nor used for any other purpose. You can also grant approximate location only.</li>
 <li>Only if you use parking spot reports, the point of the spot you left and, if you indicate it, the type of spot (paid, free, residents, disabled) are kept on the server for at most 30 days, linked only to the anonymous code; other users see them on the map for a few minutes, without knowing who reported the spot. Whether you have a residents' permit or a disabled badge stays on your phone only.</li>
+<li>The map is provided by Google Maps: Google receives map usage data under its own privacy policy.</li>
 <li>There are no ads, analytics, crash reporting or tracking systems.</li>
 </ul>
 <h2>Location</h2>
@@ -55,7 +56,7 @@
 <p>Besides the Zero Giri server, the app communicates only with these services, and only for the stated purposes:</p>
 <ul>
 <li><strong>Ministry of Enterprises and Made in Italy</strong>: coordinates of the search point and radius (real-time prices), station identifier (details).</li>
-<li><strong>OpenStreetMap Foundation</strong>: the map tiles of the displayed area; as with any website, the server receives the device's IP address.</li>
+<li><strong>Google (Google Maps)</strong>: the app's map is provided by Google Maps (Maps SDK for Android, through the phone's Google Play services). To display it, Google receives map usage data, such as the displayed area, the IP address and technical information about the device and the app, and processes it under its own privacy policy (https://policies.google.com/privacy). The app does not enable the Google Maps "My Location" layer and uses no other paid Google services (places, addresses, routes): street names come from the operating system's geocoding service, navigation from an external app.</li>
 <li><strong>Overpass API</strong> (overpass-api.de, a service that queries OpenStreetMap data), only if "Usa i dati di OpenStreetMap" (Use OpenStreetMap data) is on in the advanced settings: the coordinates of the stations found, to learn the type of road and area and estimate the travel time. The user's location is not sent; the server receives the device's IP address.</li>
 <li><strong>Operating system geocoding service</strong>: coordinates or searched text, to obtain place names and addresses.</li>
 <li><strong>Navigation app</strong> (e.g. Google Maps or Waze), only if you use "Portami qui" or "Portami lì" (Take me there): it receives the location of the chosen station or parking spot.</li>
@@ -80,15 +81,15 @@
 <li><strong>Internet access and network state</strong>: to download stations and prices, and to avoid requests when there is no connection.</li>
 </ul>
 <h2>Libraries and SDKs in the app</h2>
-<p>The app contains no advertising, analytics or crash reporting SDKs, nor Firebase or Google Play Services. It only uses libraries that run on the device:</p>
+<p>The app contains no advertising, analytics or crash reporting SDKs, nor Firebase. It uses Google Play services only for the map; the other libraries run on the device:</p>
 <ul>
 <li><strong>.NET MAUI</strong> and <strong>AndroidX / Material Components</strong> libraries (Microsoft, Google): the app's user interface and encrypted storage;</li>
 <li><strong>CommunityToolkit.Maui</strong> and <strong>CommunityToolkit.Mvvm</strong> (.NET Foundation): user interface components;</li>
-<li><strong>Mapsui</strong>, <strong>BruTile</strong>, <strong>NetTopologySuite</strong>, <strong>SkiaSharp</strong>: drawing the map and the OpenStreetMap tiles;</li>
+<li><strong>Google Maps SDK for Android</strong> (Google Play services): the map, as described in "Data sent to third parties";</li>
 <li><strong>sqlite-net</strong> and <strong>SQLite</strong>: local storage of downloaded data;</li>
 <li><strong>Glide</strong>: image loading.</li>
 </ul>
-<p>None of these libraries sends data to third parties on its own; the app's communications are only those listed above.</p>
+<p>Apart from Google Maps, described above, none of these libraries sends data to third parties on its own; the app's communications are only those listed above.</p>
 <h2>Parking spot reports</h2>
 <p>With parking spot reports, whoever leaves a parking spot points it out to other users, who see it on the map for a few minutes. It is optional: it is used only by tapping "Ho lasciato il posto" (I've left the spot) or by answering about a spot, and it requires <strong>precise</strong> location, which the app asks for only at that moment, after a screen explaining why it is needed. No report is ever sent automatically, and nothing happens in the background.</p>
 <p><strong>What data.</strong> The server receives and keeps:</p>
